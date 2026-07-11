@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e13;
+  --bg-panel: #12181f;
+  --bg-panel-2: #171e26;
+  --bg-input: #eef1f4;
+  --border: #232b35;
+  --border-soft: #1a2129;
+  --text: #e7ecf1;
+  --muted: #71808f;
+  --muted-2: #4c5867;
+
+  --accent: #f0a63d;       /* âmbar — mesma cor de LED de sinal em ONU/roteador */
+  --accent-soft: rgba(240, 166, 61, .14);
+  --accent-text: #1a1204;
+
+  --led-on: #35d68c;        /* porta preenchida */
+  --led-off: #37414c;       /* porta livre */
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--text);
+  font-family: var(--font-ui);
+  background:
+    radial-gradient(900px 420px at 15% -10%, rgba(240, 166, 61, .07), transparent 65%),
+    radial-gradient(700px 380px at 100% 0%, rgba(53, 214, 140, .05), transparent 60%),
+    var(--bg);
+}
+
+.principal {
+  width: min(100%, 900px);
+  padding: 28px 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg) 220px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .02);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+h1::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--led-on);
+  box-shadow: 0 0 8px 1px rgba(53, 214, 140, .6);
+  vertical-align: middle;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 18px;
+}
+
+button {
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--bg-panel-2);
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+
+button:hover {
+  border-color: var(--muted-2);
+  background: #1c242e;
+  transform: translateY(-1px);
+}
+
+button:active { transform: translateY(0); }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#btnNova {
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+#btnNova:hover {
+  background: #f6b459;
+  border-color: #f6b459;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  background: transparent;
+}
+
+.tab .name { font-weight: 500; }
+
+.tab:hover { color: var(--text); border-color: var(--muted-2); transform: none; }
+
+.tab.active {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.close:hover { color: #ff6b6b; background: rgba(255, 107, 107, .12); }
+
+.card {
+  overflow-x: auto;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.name-row label {
+  width: auto;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  min-width: 660px;
+  padding: 9px 4px;
+  position: relative;
+}
+
+.field-row + .field-row { border-top: 1px solid var(--border-soft); }
+
+/* indicador tipo LED: verde quando a porta está preenchida, apagado quando livre */
+.field-row::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--led-off);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+
+.field-row:has(> .field:nth-of-type(1) input:not(:placeholder-shown))::before {
+  background: var(--led-on);
+  box-shadow: 0 0 6px 0 rgba(53, 214, 140, .55);
+}
+
+.port-title {
+  flex: none;
+  width: 60px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field label {
+  width: auto;
+  min-width: 34px;
+  color: var(--muted-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* O campo principal da porta não possui rótulo; não reserve espaço para ele. */
+.field label:empty {
+  display: none;
+}
+
+input[type="text"] {
+  width: 150px;
+  padding: 8px 11px;
+  border: 1px solid #d7dbe1;
+  border-radius: var(--radius-sm);
+  color: #10151b;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-input);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input[type="text"]::placeholder { color: #9aa3ad; font-family: var(--font-ui); }
+
+input[type="text"]:hover { border-color: #b9c0ca; }
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input.sinal { width: 64px; text-align: center; }
+input.ppoe { width: 118px; }
+input.caixa {
+  width: 220px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  background: #fff;
+}
+
+.muted {
+  margin: 16px 2px 0;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  body { padding: 14px; }
+  .principal { padding: 18px; border-radius: 16px; }
+  .card { padding: 14px; }
+}
